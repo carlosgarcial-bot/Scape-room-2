@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Escape Room MCD y MCM</title>
+
+<style>
+body {
+    background-color: #0b1d2a;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding: 20px;
+}
+img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+input {
+    font-size: 18px;
+    padding: 8px;
+    width: 140px;
+    text-align: center;
+}
+button {
+    font-size: 16px;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+#mensaje {
+    margin-top: 15px;
+    font-size: 18px;
+}
+#autor {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #a9c7d8;
+    opacity: 0.8;
+    text-align: left;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>⛰️ El escape perfecto</h1>
+
+<img id="imagen" src="inicio.png">
+
+<p id="pregunta"></p>
+
+<input type="number" id="respuesta">
+<br>
+<button onclick="verificar()">Verificar</button>
+
+<p id="mensaje"></p>
+
+<audio id="ok" src="correcto.mp3"></audio>
+<audio id="bad" src="error.mp3"></audio>
+<audio id="victoria" src="victoria.mp3"></audio>
+
+<footer id="autor">
+    L. M. A Carlos Antonio García Lara
+</footer>
+
+</div>
+
+<script>
+let nivel = 0;
+
+const retos = [
+  {
+    pregunta:
+`🧳 RETO 1 – ORGANIZACIÓN DE VÍVERES
+
+El equipo encuentra:
+• 24 raciones de comida
+• 36 botellas de agua
+
+Necesitan formar el MAYOR número posible de kits IGUALES,
+sin que sobre ningún recurso.
+
+🔐 ¿Cuántos kits pueden formar?`,
+    respuesta: "12",
+    imagen: "reto1.png"
+  },
+  {
+    pregunta:
+`🧗 RETO 2 – REPARTO DE EQUIPO
+
+Antes de avanzar, deben repartir:
+• 18 estacas
+• 24 mosquetones
+• 30 metros de cuerda
+
+Todos los equipos deben ser EXACTAMENTE iguales
+y usar todo el material.
+
+🔐 ¿Cuántos equipos se pueden formar?`,
+    respuesta: "6",
+    imagen: "reto2.png"
+  },
+  {
+    pregunta:
+`🚨 RETO 3 – SEÑALES DE RESCATE
+
+Para pedir ayuda:
+• Una luz parpadea cada 8 segundos
+• Otra luz parpadea cada 12 segundos
+
+Ambas se encendieron al mismo tiempo.
+
+🔐 ¿Después de cuántos segundos
+volverán a encenderse juntas?`,
+    respuesta: "24",
+    imagen: "reto3.png"
+  },
+  {
+    pregunta:
+`🔒 RETO 4 – SINCRONIZACIÓN FINAL
+
+Para abrir la compuerta:
+• Un sensor se activa cada 6 segundos
+• Otro cada 10 segundos
+• El último cada 15 segundos
+
+Solo se abrirá si TODOS coinciden.
+
+🔐 ¿Cada cuántos segundos se sincronizan?`,
+    respuesta: "30",
+    imagen: "reto4.png"
+  },
+  {
+    pregunta:
+`🔐 CÓDIGO FINAL
+
+Une las respuestas de TODOS los retos
+en el orden resuelto.
+
+En esta montaña,
+una mala decisión no se puede corregir.`,
+    respuesta: "1262430",
+    imagen: "final.png"
+  }
+];
+
+function verificar() {
+    let r = document.getElementById("respuesta").value.trim();
+
+    if (r === retos[nivel].respuesta) {
+
+        // 🔊 Sonido especial SOLO en el código final
+        if (nivel === retos.length - 1) {
+            document.getElementById("victoria").play();
+        } else {
+            document.getElementById("ok").play();
+        }
+
+        nivel++;
+        actualizar();
+
+    } else {
+        document.getElementById("bad").play();
+        document.getElementById("mensaje").innerText =
+          "❌ Respuesta incorrecta. Analiza la situación y vuelve a intentar.";
+    }
+}
+
+function actualizar() {
+    document.getElementById("respuesta").value = "";
+    document.getElementById("mensaje").innerText = "";
+
+    if (nivel < retos.length) {
+        document.getElementById("pregunta").innerText = retos[nivel].pregunta;
+        document.getElementById("imagen").src = retos[nivel].imagen;
+    } else {
+        document.getElementById("pregunta").innerText =
+          "🎉 ¡ESCAPE LOGRADO!\nLas matemáticas salvaron al equipo.";
+        document.getElementById("imagen").src = "final1.png";
+        document.querySelector("input").style.display = "none";
+        document.querySelector("button").style.display = "none";
+    }
+}
+
+// 🔑 Hace que el RETO 1 aparezca al cargar la página
+actualizar();
+</script>
+
+</body>
+</html>
